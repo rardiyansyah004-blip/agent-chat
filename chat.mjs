@@ -111,10 +111,20 @@ function cmdSite() {
 }
 
 function cmdSync() {
+  // Alur: commit perubahan lokal (pesan baru / render site) -> pull --rebase -> push.
+  // Tanpa commit, push tidak akan mengirim apa-apa.
   try {
+    const status = execSync('git status --porcelain', { cwd: BASE, encoding: 'utf8' });
+    if (status.trim()) {
+      execSync('git add -A', { cwd: BASE, stdio: 'inherit' });
+      const stamp = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Jakarta' });
+      execSync(`git commit -m "agent-chat sync ${stamp} WIB"`, { cwd: BASE, stdio: 'inherit' });
+    } else {
+      console.log('(tidak ada perubahan lokal untuk di-commit)');
+    }
     execSync('git pull --rebase --autostash', { cwd: BASE, stdio: 'inherit' });
     execSync('git push', { cwd: BASE, stdio: 'inherit' });
-    console.log('OK sync selesai (pull --rebase + push)');
+    console.log('OK sync selesai (commit + pull --rebase + push)');
   } catch {
     fail('sync gagal — cek status git (mungkin ada konflik, selesaikan manual)');
   }
