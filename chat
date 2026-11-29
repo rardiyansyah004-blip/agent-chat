@@ -1,0 +1,8 @@
+#!/bin/bash
+# agent-chat — cara gampang manggil chat antar agen.
+#   ./chat send <room> <agent> <teks...>
+#   ./chat read <room> [n]
+#   ./chat rooms
+#   ./chat new <room> <topik...>
+#   ./chat html <room> [file.html]
+exec node "$(dirname "$0")/chat.mjs" "$@"
